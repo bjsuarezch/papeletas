@@ -40,7 +40,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { height: 100%; }
+    html { height: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       font-family: var(--font); font-size: 16px; line-height: 1.45;
       background: var(--bg); color: var(--text);
@@ -51,7 +51,7 @@
     }
     .contenedor {
       width: 100%; max-width: 420px; height: 100%;
-      overflow-y: auto; overscroll-behavior: contain;
+      overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch; scrollbar-width: thin;
     }
 
@@ -95,6 +95,12 @@
       transition: border-color .15s;
     }
     input:hover { border-color: var(--text); }
+    /* iOS Safari: el campo de fecha ignora el ancho del contenedor y lo desborda */
+    input[type="date"] {
+      -webkit-appearance: none; appearance: none;
+      display: block; min-width: 0; max-width: 100%;
+    }
+    input[type="date"]::-webkit-date-and-time-value { text-align: left; min-width: 0; }
     input:focus-visible { border-color: var(--accent-text); outline-offset: 0; }
     input::placeholder { color: var(--muted); opacity: .8; }
     .fila { display: flex; gap: 12px; }
